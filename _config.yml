@@ -1,0 +1,20 @@
+# Site-wide settings. After you save a change here, the live site updates in a minute or two.
+
+title: "DPF AI Theory Task Force"
+tagline: "One-sentence description of the task force. Edit this in _config.yml."
+parent_org_name: "APS Division of Particles and Fields"
+parent_org_url: "https://engage.aps.org/dpf/home"
+
+# Shared contact address for the whole task force (shown in the Contact section).
+contact_email: "dpf-ai-theory@example.org"
+
+# Optional: a page where people can sign up for announcements (for example a Google Group).
+# Leave it as "" to hide that line on the site.
+mailing_list_url: ""
+
+# Where the site's files live (linked from the footer).
+repository_url: "https://github.com/dpf-ai-theory/dpf-ai-theory.github.io"
+
+markdown: kramdown
+exclude:
+  - README.md

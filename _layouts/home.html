@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.tagline | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{{ site.parent_org_url }}">{{ site.parent_org_name }}</a></p>
+    <h1>{{ site.title }}</h1>
+    {% if site.tagline and site.tagline != "" %}<p class="tagline">{{ site.tagline }}</p>{% endif %}
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#charge">Charge</a>
+    <a href="#members">Members</a>
+    <a href="#meetings">Meetings</a>
+    <a href="#surveys">Surveys</a>
+    <a href="#related">Related efforts</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="charge">
+    <h2>Our charge</h2>
+    <div class="prose">{{ content }}</div>
+  </section>
+
+  <section id="members">
+    <h2>Members</h2>
+    {% if site.data.members %}
+    <ul class="members">
+      {% for m in site.data.members %}
+      <li class="card">
+        <span class="member-name">{% if m.url and m.url != "" %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</span>
+        {% if m.role and m.role != "" %}<span class="badge">{{ m.role }}</span>{% endif %}
+        <span class="member-affil">{{ m.affiliation }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section id="meetings">
+    <h2>Meetings</h2>
+    {% if site.data.meetings %}{% assign meetings = site.data.meetings | sort: "date", "last" %}{% else %}{% assign meetings = "" | split: "" %}{% endif %}
+    <ul class="events" id="upcoming-list">
+      {% for e in meetings %}
+      <li class="event"{% if e.date %} data-date="{{ e.date | date: '%Y-%m-%d' }}"{% endif %}>
+        <div class="event-date" aria-hidden="true">
+          {% if e.date %}
+          <span class="mon">{{ e.date | date: "%b" }}</span>
+          <span class="day">{{ e.date | date: "%-d" }}</span>
+          <span class="yr">{{ e.date | date: "%Y" }}</span>
+          {% else %}
+          <span class="day">TBA</span>
+          {% endif %}
+        </div>
+        <div class="event-body">
+          <h3>{{ e.title }}</h3>
+          <p class="meta">
+            {% if e.date %}{{ e.date | date: "%A, %B %-d, %Y" }}{% else %}Date to be announced{% endif %}
+            {% if e.time and e.time != "" %}· {{ e.time }}{% endif %}
+            {% if e.location and e.location != "" %}· {{ e.location }}{% endif %}
+          </p>
+          {% if e.description and e.description != "" %}<div class="prose">{{ e.description | markdownify }}</div>{% endif %}
+          {% if e.links %}
+          <p class="buttons">{% for l in e.links %}<a class="btn" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="empty" id="no-upcoming" hidden>No upcoming meetings are scheduled yet.</p>
+    <div id="past-meetings" hidden>
+      <h3 class="subhead">Past meetings</h3>
+      <ul class="events past" id="past-list"></ul>
+    </div>
+  </section>
+
+  <section id="surveys">
+    <h2>Surveys</h2>
+    {% if site.data.surveys %}
+    <ul class="surveys">
+      {% for s in site.data.surveys %}
+      <li class="card survey"{% if s.deadline %} data-deadline="{{ s.deadline | date: '%Y-%m-%d' }}"{% endif %}>
+        <h3>{{ s.title }}</h3>
+        {% if s.description and s.description != "" %}<div class="prose">{{ s.description | markdownify }}</div>{% endif %}
+        {% if s.url and s.url != "" %}
+          {% if s.deadline %}
+          <p class="meta"><span class="when-open">Open until {{ s.deadline | date: "%B %-d, %Y" }}</span><span class="when-closed">Closed {{ s.deadline | date: "%B %-d, %Y" }}</span></p>
+          {% endif %}
+          <p class="buttons">
+            <a class="btn primary when-open" href="{{ s.url }}">Take the survey</a>
+            {% if s.results and s.results != "" %}<a class="btn" href="{{ s.results }}">Results</a>{% endif %}
+          </p>
+        {% else %}
+          <p class="meta"><span class="badge">Coming soon</span></p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section id="related">
+    <h2>Related efforts</h2>
+    {% if site.data.links %}
+    {% assign groups = site.data.links | group_by: "category" %}
+    {% for g in groups %}
+      {% if g.name and g.name != "" %}<h3 class="subhead">{{ g.name }}</h3>{% endif %}
+      <ul class="links">
+        {% for r in g.items %}
+        <li><a href="{{ r.url }}">{{ r.title }}</a>{% if r.description and r.description != "" %}<span class="link-desc">{{ r.description }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+    {% endif %}
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Questions, suggestions, or want to get involved? Email the task force at
+      <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
+    {% if site.mailing_list_url and site.mailing_list_url != "" %}
+    <p>To hear about upcoming meetings and surveys, <a href="{{ site.mailing_list_url }}">join our announcement list</a>.</p>
+    {% endif %}
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>{{ site.title }} · <a href="{{ site.parent_org_url }}">{{ site.parent_org_name }}</a></p>
+    <p>Last updated {{ site.time | date: "%B %-d, %Y" }} · <a href="{{ site.repository_url }}#readme">Task force members: how to edit this site</a></p>
+  </div>
+</footer>
+
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

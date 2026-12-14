@@ -1,0 +1,18 @@
+# Other efforts we want to point people to.
+#
+#   title:       required
+#   url:         required
+#   description: optional, one sentence
+#   category:    optional. Entries with the same category are grouped under that
+#                heading, in the order the categories first appear in this file.
+#                Entries without a category are listed without a heading.
+
+- title: "Example related effort"
+  url: "https://example.org"
+  description: "One sentence on what it is and why it is relevant."
+  category: "Reports and community studies"
+
+- title: "Another example"
+  url: "https://example.org"
+  description: "One sentence on what it is and why it is relevant."
+  category: "Workshops and programs"

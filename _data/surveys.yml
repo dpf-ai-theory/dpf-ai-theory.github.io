@@ -1,0 +1,17 @@
+# Surveys, shown in the order listed here.
+#
+#   title:       required
+#   description: optional; may contain links written as [text](https://...)
+#   url:         link to the survey (Google Form, etc.). Leave this line out while
+#                the survey is still being prepared: the site then shows "Coming soon".
+#   deadline:    optional, YYYY-MM-DD. After this date the survey is shown as closed
+#                and the "Take the survey" button disappears on its own.
+#   results:     optional link to a summary of the results.
+
+- title: "Community survey (example entry)"
+  description: "What the survey is about and who should fill it out. Replace this example."
+  url: "https://example.org/survey"
+  deadline: 2027-03-31
+
+- title: "Second survey (example of one still being prepared)"
+  description: "Short description. Add a url line when the survey goes live."

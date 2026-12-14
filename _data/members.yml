@@ -1,0 +1,26 @@
+# Task force members, shown on the site in the order listed here.
+#
+# To add a person, copy one block (from "- name:" down to the blank line) and edit it.
+#   name:        required
+#   affiliation: required
+#   role:        optional, e.g. "Chair" or "Co-chair" (shown as a small label)
+#   url:         optional personal or institutional web page (turns the name into a link)
+# Delete any optional line you don't need.
+#
+# Individual emails are deliberately not listed: the site points people to the
+# shared task force address set in _config.yml.
+
+- name: "Firstname Lastname"
+  affiliation: "University or Laboratory"
+  role: "Chair"
+  url: "https://example.org"
+
+- name: "Firstname Lastname"
+  affiliation: "University or Laboratory"
+  role: "Co-chair"
+
+- name: "Firstname Lastname"
+  affiliation: "University or Laboratory"
+
+- name: "Firstname Lastname"
+  affiliation: "University or Laboratory"
