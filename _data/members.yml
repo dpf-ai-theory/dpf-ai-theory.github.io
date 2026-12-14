@@ -10,17 +10,33 @@
 # Individual emails are deliberately not listed: the site points people to the
 # shared task force address set in _config.yml.
 
-- name: "Firstname Lastname"
-  affiliation: "University or Laboratory"
+- name: "Csaba Csaki"
+  affiliation: "Cornell"
+
+- name: "Lance Dixon"
+  affiliation: "SLAC"
   role: "Chair"
-  url: "https://example.org"
 
-- name: "Firstname Lastname"
-  affiliation: "University or Laboratory"
-  role: "Co-chair"
+- name: "Patrick Draper"
+  affiliation: "Illinois"
 
-- name: "Firstname Lastname"
-  affiliation: "University or Laboratory"
+- name: "Sam Homiller"
+  affiliation: "Pittsburgh"
 
-- name: "Firstname Lastname"
-  affiliation: "University or Laboratory"
+- name: "Cynthia Keeler"
+  affiliation: "Arizona State"
+
+- name: "Mariangela Lisanti"
+  affiliation: "Princeton"
+
+- name: "Steve Mrenna"
+  affiliation: "Fermilab"
+
+- name: "Ethan Neil"
+  affiliation: "Colorado"
+
+- name: "Hirosi Ooguri"
+  affiliation: "Caltech"
+
+- name: "David Shih"
+  affiliation: "Rutgers → PI"

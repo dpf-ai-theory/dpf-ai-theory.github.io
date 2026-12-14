@@ -1,7 +1,7 @@
 # Site-wide settings. After you save a change here, the live site updates in a minute or two.
 
 title: "DPF AI Theory Task Force"
-tagline: "One-sentence description of the task force. Edit this in _config.yml."
+tagline: "The ad hoc committee on AI in high energy theory, established by the DPF Executive Committee."
 parent_org_name: "APS Division of Particles and Fields"
 parent_org_url: "https://engage.aps.org/dpf/home"
 
