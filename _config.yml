@@ -15,6 +15,7 @@ mailing_list_url: ""
 # Where the site's files live (linked from the footer).
 repository_url: "https://github.com/dpf-ai-theory/dpf-ai-theory.github.io"
 
+timezone: America/New_York
 markdown: kramdown
 exclude:
   - README.md
