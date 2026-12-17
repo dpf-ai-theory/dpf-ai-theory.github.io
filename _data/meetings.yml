@@ -1,36 +1,26 @@
-# Meetings, town halls and other events.
+# PUBLIC meetings and town halls only (internal committee meetings are not listed).
 #
-# List them in any order: the site sorts them by date. Once a meeting's date has
-# passed it moves to "Past meetings" on its own, so you never need to move it.
+# List them in any order: the site sorts them by date, and entries without a date
+# go last. Once a meeting's date has passed it moves to "Past meetings" on its
+# own, so you never need to move it.
 #
 #   title:       required
 #   date:        YYYY-MM-DD. Leave the line out if the date isn't fixed yet
 #                (the site then shows "Date to be announced").
 #   time:        optional free text, e.g. "11:00 am – 12:30 pm ET"
-#   location:    optional free text, e.g. "Zoom" or "Fermilab, One West"
+#   location:    optional free text, e.g. "Zoom" or "Atlanta, GA"
 #   description: optional; may contain links written as [text](https://...)
-#   links:       optional list of buttons, each with a label and a url:
-#                registration, agenda, slides, recording, notes, ...
+#   links:       optional list of buttons, each with a label and a url, e.g.
+#                  links:
+#                    - label: "Register"
+#                      url: "https://..."
 #
-# Tip: for public meetings, post a registration link rather than the raw Zoom
-# link, so the Zoom link isn't sitting on a public web page.
+# Tip: post a registration link rather than the raw Zoom link, so the Zoom link
+# isn't sitting on a public web page.
 
-- title: "Community town hall (example entry)"
-  date: 2027-02-15
-  time: "11:00 am – 12:30 pm ET"
-  location: "Zoom"
-  description: "An open meeting to hear from the community. Replace this example."
-  links:
-    - label: "Register"
-      url: "https://example.org/register"
-    - label: "Agenda"
-      url: "https://example.org/agenda"
+- title: "In-person town hall at the Global Physics Summit"
+  date: 2027-04-14
+  time: "7:00 pm ET"
+  location: "Atlanta, GA"
 
-- title: "Kickoff meeting (example of a past meeting)"
-  date: 2026-12-01
-  location: "Zoom"
-  links:
-    - label: "Slides"
-      url: "https://example.org/slides"
-    - label: "Notes"
-      url: "https://example.org/notes"
+- title: "Town hall"

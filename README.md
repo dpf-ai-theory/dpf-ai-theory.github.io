@@ -20,7 +20,7 @@ Any task force member can edit the site from a web browser. No software to insta
 | Members, affiliations, chair/co-chair labels              | `_data/members.yml`     |
 | Meetings and town halls                                   | `_data/meetings.yml`    |
 | Surveys                                                   | `_data/surveys.yml`     |
-| Related efforts                                           | `_data/links.yml`       |
+| Related efforts (hidden for now: set `show_related_efforts: true` in `_config.yml` to show) | `_data/links.yml` |
 | Site title, tagline, contact email, announcement list     | `_config.yml`           |
 | Colors and layout (rarely needed)                         | `assets/css/style.css`  |
 

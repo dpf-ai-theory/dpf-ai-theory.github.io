@@ -12,6 +12,10 @@ contact_email: "dpf-ai-theory@example.org"
 # Leave it as "" to hide that line on the site.
 mailing_list_url: ""
 
+# Show the "Related efforts" section (entries live in _data/links.yml)?
+# Hidden for now; change false to true to show it and its menu link.
+show_related_efforts: false
+
 # Where the site's files live (linked from the footer).
 repository_url: "https://github.com/dpf-ai-theory/dpf-ai-theory.github.io"
 

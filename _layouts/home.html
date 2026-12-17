@@ -23,7 +23,7 @@
     <a href="#members">Members</a>
     <a href="#meetings">Meetings</a>
     <a href="#surveys">Surveys</a>
-    <a href="#related">Related efforts</a>
+    {% if site.show_related_efforts %}<a href="#related">Related efforts</a>{% endif %}
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -112,6 +112,7 @@
     {% endif %}
   </section>
 
+  {% if site.show_related_efforts %}
   <section id="related">
     <h2>Related efforts</h2>
     {% if site.data.links %}
@@ -126,6 +127,7 @@
     {% endfor %}
     {% endif %}
   </section>
+  {% endif %}
 
   <section id="contact">
     <h2>Contact</h2>
